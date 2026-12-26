@@ -41,6 +41,7 @@ export function DatePane({
   const start = book.startYear,
     a = calendar(start, d),
     last = seqAt(book, d),
+    firstSeq = d === first ? l.earliest.seq : 0,
     choose = (day: number) => {
       set(day)
       seq(undefined)
@@ -169,7 +170,7 @@ export function DatePane({
           )}
           {last > 0 && (
             <select aria-label="当日游标" value={s ?? last} onChange={(e) => seq(+e.target.value)}>
-              {Array.from({ length: last + 1 }, (_, i) => (
+              {Array.from({ length: last - firstSeq + 1 }, (_, i) => i + firstSeq).map((i) => (
                 <option key={i} value={i}>
                   {i === 0 ? '日末 · 干预前' : '第 ' + i + ' 次修改后'}
                 </option>

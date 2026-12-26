@@ -48,6 +48,7 @@ npm run dev
 | `npm run test:pages` | 构建后在本地测试主页、子路径、断网后继续、刷新和分享 |
 | `node tools/interaction.mjs` | 在根路径生产包上完成上游干预、回看、实验、跨环境导出导入 |
 | `node tools/clock.mjs` | 时钟与会话、旧消息、回放取消、浏览器 Worker 与 Node 状态对照 |
+| `node tests/history-browser.mjs` | 连续回看、取消与改选历史日期，返回百年时的原进度 |
 | `node tests/atlas-browser.mjs`、`node tests/layout.mjs` | 图层及降级交互、三尺寸屏幕及放大文字截图 |
 | `node tools/performance.mjs` | 标准图百年落盘、拖图、历史检索、存取与刷新延迟 |
 | `npm run test:live` | 设置 LIVE_URL 和 GITHUB_SHA 后，用全新浏览器上下文验证线上版本与游玩流程 |

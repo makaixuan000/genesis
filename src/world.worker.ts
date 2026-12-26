@@ -2,12 +2,22 @@ import { createWorld, advanceOneDay, applyCommand, project, population } from '.
 import { check, cursor, cmp, integer, type Cursor, worlds } from './sim/config'
 import { match, metrics } from './sim/metrics'
 import type { Row, World } from './sim/state'
-import { Library, bookFor, lineOf, prefix, fork, type Book } from './archive/library'
+import { Library, bookFor, lineOf, prefix, fork, databaseName, type Book } from './archive/library'
 import { experiment } from './sim/experiment'
 import { canonicalState, engine, rulesHash } from './archive/codec'
 
 const lib = new Library()
 const ready = lib.start()
+async function storageTight() {
+  if (!lib.db || !navigator.storage?.estimate) return false
+  try {
+    const { usage, quota } = await navigator.storage.estimate()
+    return !!quota && (usage ?? 0) >= 0.95 * quota
+  } catch {
+    return false
+  }
+}
+const storageNotice = '浏览器存储已使用 95% 以上，已暂停长跑。请导出备份，释放空间后再试。'
 let book: Book, w: World, history: World | undefined, proof: ReturnType<Library['inspect']> | undefined
 let running = false,
   speed: number | 'max' = 30,
@@ -148,7 +158,14 @@ async function pump() {
   samples.push([now, w.day])
   while (samples.length > 2 && samples[1]![0]! < now - 2000) samples.shift()
   actual = Math.round(((w.day - samples[0]![1]!) * 1000) / Math.max(1, now - samples[0]![0]!))
-  if (now - lastSave > 30000) await save()
+  if (now - lastSave > 30000) {
+    await save()
+    if (await storageTight()) {
+      pause(storageNotice)
+      frame()
+      return
+    }
+  }
   if (now - lastPush > (speed === 'max' || conserve ? 350 : 120)) frame(false)
   schedule(speed === 'max' ? (conserve ? 10 : 0) : Math.min(80, Math.max(1, ((1 - credit) * 1000) / speed)))
 }
@@ -166,7 +183,7 @@ async function seek(t: Cursor, id: number, line = lineOf(book)) {
     check(id > cancel, '请求已取消')
     send('PROGRESS', { progress: { done: day, total: t.day } }, id)
   }
-  const result = await lib.seek(book, t, control, line)
+  const result = await lib.seek(book, t, control, line, history)
   check(id > cancel, '请求已取消')
   return result
 }
@@ -174,6 +191,12 @@ async function dispatch(r: Row): Promise<any> {
   await ready
   const { kind } = r
   if (kind === 'LIST') return (await lib.list()).map(summary)
+  if (kind === 'OTHER_PATHS') {
+    if (!lib.db || !indexedDB.databases) return false
+    return (await indexedDB.databases()).some(
+      (d) => d.name?.startsWith('genesis/v1/') && d.name !== databaseName,
+    )
+  }
   if (kind === 'GENERATE') {
     const v = createWorld(r.config, {}, (stage) => send('PROGRESS', { progress: { stage } }))
     return project(v)
@@ -395,6 +418,7 @@ async function dispatch(r: Row): Promise<any> {
     }
     case 'PLAY': {
       check(!w.extinct, '人口已归零，请回溯或定居')
+      check(!(await storageTight()), storageNotice)
       check(worlds.daysPerSecond.includes(r.speed) && r.speed, '未知速度')
       until = r.until == null ? Number.MAX_SAFE_INTEGER : integer(r.until, w.day + 1)
       pause()
@@ -414,6 +438,7 @@ async function dispatch(r: Row): Promise<any> {
     case 'STEP':
       check(!running, '请先暂停')
       advanceOneDay(w)
+      if (w.day % 3600 === 0) await save('checkpoint')
       await halt(w.extinct ? '全球灭绝' : '单步完成')
       return
     case 'PREVIEW':

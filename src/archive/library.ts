@@ -358,12 +358,22 @@ export class Library {
     }
     throw Error('没有完整且可验证的恢复点。原存档未改动，请使用先前下载的备份。')
   }
-  async seek(book: Book, t: Cursor, control?: (day: number) => void, line = lineOf(book)) {
+  async seek(book: Book, t: Cursor, control?: (day: number) => void, line = lineOf(book), previous?: World) {
     integer(t.day)
     integer(t.seq)
     const { points, log } = prefix(book, line, t)
     let w: World | undefined
-    for (const p of points.reverse()) {
+    // Advance from a verified read-only projection when it is newer than the last checkpoint.
+    // A private copy keeps cancellation from leaking a partial day into the prior view.
+    if (
+      previous &&
+      line.id === book.active &&
+      cmp(previous, t) <= 0 &&
+      (!points.length || cmp(previous, points.at(-1)!.at) >= 0)
+    ) {
+      w = structuredClone(previous)
+    }
+    for (const p of w ? [] : points.reverse()) {
       try {
         w = await this.load(p)
         break

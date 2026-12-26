@@ -145,15 +145,20 @@ export function cancel() {
     setup()
   }
 }
+let lastAction = 0
 export async function action(label: string, fn: () => Promise<any>) {
-  if (get().busy) return
+  if (get().busy) {
+    if (label !== '重建历史' || get().busy !== label) return
+    cancel()
+  }
+  const generation = ++lastAction
   set({ busy: label, error: '', progress: {} })
   try {
     await fn()
   } catch (e) {
-    report(e)
+    if (generation === lastAction) report(e)
   } finally {
-    set({ busy: '' })
+    if (generation === lastAction) set({ busy: '' })
   }
 }
 export const panel = (panel: string) => set({ panel })

@@ -1,10 +1,7 @@
-import { useEffect, useRef } from 'react'
-import * as charts from 'echarts/core'
-import { LineChart } from 'echarts/charts'
-import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components'
-import { CanvasRenderer } from 'echarts/renderers'
+import { useEffect, useRef, useState } from 'react'
 import { num } from '../store'
-charts.use([LineChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer])
+// Fetch the chart renderer in the background. World creation does not wait for this download.
+const renderer = import('./plot').catch(() => null)
 export default function Chart({
   series,
   onSeek,
@@ -13,9 +10,14 @@ export default function Chart({
   onSeek?: (day: number) => void
 }) {
   const ref = useRef<HTMLDivElement>(null)
+  const [lib, loaded] = useState<typeof import('./plot') | null>()
   useEffect(() => {
+    void renderer.then(loaded)
+  }, [])
+  useEffect(() => {
+    if (!lib) return
     const el = ref.current!,
-      c = charts.init(el)
+      c = lib.createChart(el)
     c.setOption({
       animation: false,
       color: ['#f1c67e', '#84d4c1', '#ffad96', '#cfc2fc'],
@@ -50,17 +52,24 @@ export default function Chart({
         lineStyle: { type: i % 2 ? 'dashed' : 'solid' },
       })),
     })
-    c.on('click', (e: any) => onSeek?.(e.value[0]))
+    c.on('click', (e: any) => {
+      if (Array.isArray(e.value)) onSeek?.(e.value[0])
+    })
     const obs = new ResizeObserver(() => c.resize())
     obs.observe(el)
     return () => {
       obs.disconnect()
       c.dispose()
     }
-  }, [series, onSeek])
+  }, [series, onSeek, lib])
   return (
     <>
-      <div ref={ref} style={{ height: 230, width: '100%', minWidth: 0 }} />
+      {!lib && (
+        <p className="muted">
+          {lib === null ? '图表加载失败。可以展开下方数据表，联网后刷新重试。' : '正在载入图表…'}
+        </p>
+      )}
+      <div ref={ref} style={{ height: 230, width: '100%', minWidth: 0, display: lib ? 'block' : 'none' }} />
       <details>
         <summary>查看图表数据</summary>
         <div className="chart-data">

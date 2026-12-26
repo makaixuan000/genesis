@@ -222,13 +222,16 @@ function Game({ w, options }: { w: World; options: Row }) {
     close()
   }
   const seek: Seek = async (day, idx, branch) => {
+    if (get().busy && (get().busy !== '重建历史' || branch)) return
     if (!ask()) return
+    replay(false)
     close()
     const at = { day, seq: idx ?? seqAt(book, day) }
     const arrival = ++seq.current
     if (!history && !past.current) past.current = { target, camera: cam.current, tab }
     await action(branch ? '建立分支' : '重建历史', async () => {
       if (running) await send('PAUSE')
+      if (arrival !== seq.current) return
       if (branch) {
         await send('FORK', { at, name: branch })
         past.current = undefined
@@ -250,6 +253,10 @@ function Game({ w, options }: { w: World; options: Row }) {
   }
   function now() {
     replay(false)
+    if (get().busy === '重建历史') {
+      ++seq.current
+      cancel()
+    }
     send('RETURN')
       .then(() => {
         if (past.current) {
@@ -388,6 +395,12 @@ function Game({ w, options }: { w: World; options: Row }) {
     resources: '资源',
     cities: '聚落',
   }
+  const previewSample =
+    scrub == null
+      ? undefined
+      : [...w.years, ...w.months]
+          .filter((row) => row.day >= l.earliest.day && row.day <= scrub)
+          .sort((a, b) => b.day - a.day)[0]
   const controls = (
     <>
       <button onClick={() => open('date')}>到指定日</button>
@@ -836,6 +849,17 @@ function Game({ w, options }: { w: World; options: Row }) {
             <small>日 / 秒　实速 {actual}</small>
           </div>
           <div className="track">
+            {scrub != null && (
+              <div className="scrub-note">
+                <b>预览 · {date(book.startYear, scrub)}</b>
+                {previewSample && (
+                  <span>
+                    第 {previewSample.day} 日记录 · {num(previewSample.pop)} 人 · {previewSample.states} 国
+                  </span>
+                )}
+                <small>松开或按回车重建第 {scrub} 日</small>
+              </div>
+            )}
             <input
               aria-label="时间轴"
               type="range"
@@ -848,6 +872,7 @@ function Game({ w, options }: { w: World; options: Row }) {
                 if (head.day) seek(+e.currentTarget.value)
               }}
               onKeyUp={(e) => {
+                if (e.key === 'Escape') drag(undefined)
                 if (e.key === 'Enter' && scrub != null) {
                   seek(scrub)
                   drag(undefined)
@@ -865,7 +890,7 @@ function Game({ w, options }: { w: World; options: Row }) {
                   }}
                 />
               ))}
-            <small>{scrub == null ? (history ? '历史' : '现在') : at(scrub)}</small>
+            <small>{scrub == null ? (history ? '历史' : '现在') : '预览'}</small>
           </div>
         </div>
         <div className="timeMore">{controls}</div>

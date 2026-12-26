@@ -17,7 +17,9 @@ async function test(url, tag) {
   const errors = [],
     ctx = await b.newContext(settings)
   const page = await ctx.newPage()
-  page.setDefaultTimeout(30000)
+  if (live) ctx.setDefaultNavigationTimeout(120000)
+  page.setDefaultTimeout(live ? 120000 : 30000)
+  const assets = new Map()
   const watch = (p) => {
     p.on('pageerror', (e) => errors.push(e.message))
     p.on('console', (m) => {
@@ -25,7 +27,11 @@ async function test(url, tag) {
     })
     p.on('response', (r) => {
       if (r.status() >= 400) errors.push([r.status(), new URL(r.url()).pathname])
+      const key = new URL(r.url()).pathname
+      assets.set(key, { status: r.status(), mime: r.headers()['content-type'] })
+      if (live) console.log('HTTP', r.status(), key)
     })
+    p.on('requestfailed', (r) => console.warn('Network', new URL(r.url()).pathname, r.failure()?.errorText))
   }
   watch(page)
   let version
@@ -47,7 +53,7 @@ async function test(url, tag) {
       .filter({ hasText: '第 ' + n + ' 日' })
       .waitFor()
   const now = Date.now()
-  assert((await page.goto(url, { waitUntil: 'domcontentloaded' })).ok())
+  assert((await page.goto(url, { waitUntil: 'domcontentloaded', timeout: live ? 120000 : 30000 })).ok())
   await page.locator('.scene canvas').first().waitFor()
   await page.waitForTimeout(650)
   await page.screenshot({ path: 'reports/' + tag + '-start.png' })
@@ -92,6 +98,7 @@ async function test(url, tag) {
   const origin = await page.getByLabel('创世链接', { exact: true }).inputValue()
   assert(origin.startsWith(url + '#g='))
   await click('关闭')
+  await page.waitForLoadState('networkidle')
   if (!live) await ctx.setOffline(true)
   await click('+1 日')
   await expectDay(721)
@@ -110,6 +117,7 @@ async function test(url, tag) {
   const other = await b.newContext({ ...settings, locale: 'en-US' }),
     guest = await other.newPage()
   watch(guest)
+  if (live) guest.setDefaultTimeout(120000)
   await guest.goto(origin)
   await button(guest, '创世').click()
   await guest.locator('.time small').filter({ hasText: '第 0 日' }).waitFor()
@@ -124,6 +132,7 @@ async function test(url, tag) {
     firstMs: first,
     browser: b.version(),
     workers: page.workers().length,
+    assets: Object.fromEntries(assets),
     finalDay: 722,
     guestDay: 1,
     errors,

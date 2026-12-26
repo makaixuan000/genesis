@@ -1013,7 +1013,29 @@ dialog > header h2:before {
   position: relative;
   margin: 7px 60px 0 5px;
 }
-.track small {
+.scrub-note {
+  display: grid;
+  gap: 7px;
+  position: absolute;
+  z-index: 18;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 20px;
+  background: #0e2a2bf7;
+  border: 1px solid #ae976d;
+  box-shadow: 0 8px 30px #03141666;
+  border-radius: 6px;
+  width: max-content;
+  max-width: min(84vw, 400px);
+  color: #d8e2dd;
+  font-size: 0.89rem;
+  pointer-events: none;
+}
+.scrub-note b {
+  color: #efd097;
+}
+.track > small {
   position: absolute;
   left: calc(100% + 12px);
 }

@@ -145,9 +145,13 @@ export function Archive({
     [scope, choose] = useState('branch'),
     [imported, show] = useState<Row>(),
     [size, estimate] = useState('未知'),
-    [durable, setDurable] = useState('')
+    [durable, setDurable] = useState(''),
+    [otherPath, foundOtherPath] = useState(false)
   useEffect(() => {
     list().catch(report)
+    send('OTHER_PATHS')
+      .then(foundOtherPath)
+      .catch(() => {})
     navigator.storage
       ?.estimate()
       .then(({ usage, quota }) => {
@@ -301,6 +305,11 @@ export function Archive({
         </div>
       )}
       <h3>此浏览器中的世界</h3>
+      {otherPath && (
+        <p className="notice">
+          在同一站点的其他路径也发现了万年志存储库。如需迁移，请回原网址下载 .civsim 备份，再在这里导入。
+        </p>
+      )}
       {!books.length && <p className="muted">尚无存档。创建一个世界后，这里会收录它的历史。</p>}
       {books.map((b) => (
         <button key={b.id} className="item" onClick={() => start('OPEN', { id: b.id })}>
