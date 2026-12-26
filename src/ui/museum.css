@@ -1,0 +1,176 @@
+.museum {
+  color: #f7efd9;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.museum-heading,
+.museum-mark,
+.museum-tabs,
+.curator-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.museum-heading,
+.museum-mark {
+  justify-content: space-between;
+}
+.museum-heading strong {
+  font:
+    600 1.18em SimSun,
+    'Songti SC',
+    serif;
+  letter-spacing: 0.055em;
+}
+.museum .museum-tabs [aria-pressed='true'],
+.museum-filter [aria-pressed='true'] {
+  background: #f1c67e;
+  color: #102b2e;
+  border-color: #f1c67e;
+}
+.museum .curator-tools {
+  align-items: flex-end;
+  gap: 12px;
+  border-block: 1px solid #375152;
+  padding: 12px 0;
+}
+.museum .curator-tools label {
+  display: grid;
+  gap: 4px;
+  flex: 1 0 120px;
+  min-width: 0;
+  color: #a9c4bf;
+  font-size: 0.91em;
+}
+.museum .curator-tools label input,
+.museum .curator-tools label select {
+  min-width: 0;
+  width: 100%;
+  font-size: 1em;
+}
+.museum .curator-tools button {
+  align-self: flex-end;
+}
+.museum .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(309px, 100%), 1fr));
+  column-gap: 28px;
+}
+.museum .gallery article {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid #375152;
+}
+.museum .gallery svg,
+.museum .gallery .when {
+  color: #f1c67e;
+}
+.museum .gallery article.prospect svg {
+  color: #89aaa4;
+  opacity: 0.82;
+}
+.museum h3,
+.museum p {
+  margin: 0;
+}
+.museum .gallery p {
+  margin: 0.38em 0;
+  line-height: 1.55;
+}
+.museum .muted {
+  font-size: 0.9em;
+  color: #a9c4bf;
+}
+.museum-mark {
+  padding: 0.6em 0;
+  border-bottom: 1px solid #375152;
+}
+.museum-filter > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-height: 150px;
+  overflow: auto;
+  margin-top: 10px;
+}
+.museum-filter input {
+  width: min(100%, 190px);
+}
+.museum summary {
+  color: #f1c67e;
+  cursor: pointer;
+  padding: 9px 0;
+}
+.museum-table {
+  max-height: 320px;
+  overflow: auto;
+}
+.museum-table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.museum-table th,
+.museum-table td {
+  white-space: nowrap;
+  padding: 6px 8px;
+  text-align: right;
+  border-bottom: 1px solid #375152;
+}
+.museum-table th:first-child,
+.museum-table td:first-child {
+  text-align: left;
+}
+.museum .rank {
+  display: grid;
+  grid-template-columns: 2.8em minmax(7.8em, 1fr) 2fr minmax(5.8em, max-content);
+  align-items: center;
+  gap: 12px;
+}
+.museum .rank > span:first-child {
+  color: #a9c4bf;
+}
+.museum .rank > span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.museum .rank button {
+  white-space: normal;
+  text-align: left;
+}
+.museum .rank .bar {
+  height: 9px;
+}
+.museum-range {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.museum-range input {
+  flex: 1;
+  min-width: 50px;
+  accent-color: #f1c67e;
+}
+@media (max-width: 600px) {
+  .museum .gallery article {
+    gap: 10px;
+  }
+  .museum .rank {
+    grid-template-columns: 2em minmax(0, 1fr) minmax(4em, auto);
+    gap: 8px;
+  }
+  .museum .rank .bar {
+    grid-column: 2/-1;
+    grid-row: 2;
+    height: 6px;
+  }
+  .museum-filter button,
+  .museum-tabs button,
+  .gallery .link {
+    min-height: 44px;
+  }
+}

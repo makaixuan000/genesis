@@ -1,0 +1,98 @@
+.ec-body {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ec-body section + section {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #375152;
+}
+.ec-body .ec-kv {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 28px;
+  padding: 4px 0;
+  line-height: 1.5;
+}
+.ec-kv > span:first-child {
+  color: #b2cec5;
+  flex-shrink: 0;
+}
+.ec-kv > span:last-child {
+  text-align: right;
+}
+.ec-body .ec-strong {
+  color: #f1c67e;
+}
+.ec-body h3 {
+  font-family: 'Songti SC', SimSun, serif;
+  margin: 14px 0 8px;
+}
+.ec-body p {
+  line-height: 1.65;
+  font-size: 13px;
+  margin: 8px 0 12px;
+}
+.ec-body .ec-total {
+  border-top: 1px solid #47615a;
+  margin: 4px 0 8px;
+  padding-top: 4px;
+}
+.ec-select {
+  display: grid;
+  gap: 8px;
+  font-family: 'Songti SC', SimSun, serif;
+  font-size: 18px;
+  color: #f1c67e;
+  margin-bottom: 12px;
+}
+.ec-select select {
+  width: 100%;
+  min-width: 0;
+  font-family: 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+}
+.ec-body .ec-gauge {
+  padding: 1px 0 9px;
+}
+.ec-body .ec-gauge .bar {
+  height: 4px;
+  border-radius: 2px;
+  background: #375152;
+  overflow: hidden;
+}
+.ec-body .ec-gauge .bar i {
+  display: block;
+  background: #84d4c1;
+  height: 100%;
+}
+.ec-details,
+.ec-route {
+  border-top: 1px solid #355050;
+  margin: 6px 0;
+  padding: 3px 0;
+}
+.ec-details summary {
+  cursor: pointer;
+  color: #84d4c1;
+  padding: 8px 0;
+  line-height: 1.45;
+}
+.ec-details summary:hover,
+.ec-details summary:focus-visible,
+.ec-details[open] summary {
+  color: #f1c67e;
+}
+.ec-details summary::marker {
+  font-size: 12px;
+}
+.ec-route > .row {
+  margin: 6px 0;
+}
+.ec-route .ec-details {
+  border: none;
+  margin: 0;
+  padding: 0;
+}

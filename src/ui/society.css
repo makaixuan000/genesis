@@ -1,0 +1,110 @@
+.civinfo {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.civinfo .sigilrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.civinfo .sigil {
+  width: 49px;
+  flex: none;
+  color: #f1c67e;
+}
+.civinfo .sigilrow strong {
+  font:
+    600 1.1em SimSun,
+    'Songti SC',
+    serif;
+  letter-spacing: 0.08em;
+}
+.civinfo .skillgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+}
+.civinfo .bioline {
+  display: block;
+  text-align: left;
+  border: 0;
+  border-left: 1px solid #55746d;
+  border-radius: 0;
+  background: transparent;
+  position: relative;
+  padding: 5px 8px 5px 15px;
+  margin: 0 4px;
+  line-height: 1.5;
+  color: #f7efd9;
+}
+.civinfo .bioline:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #f1c67e;
+  position: absolute;
+  top: 12px;
+  left: -4px;
+  transform: rotate(45deg);
+}
+.civinfo .bioline span {
+  display: block;
+  font-size: 0.88em;
+  color: #a9c4bf;
+}
+.civinfo .bioline:hover {
+  background: #285052;
+}
+.civinfo .relation,
+.civinfo details {
+  border-bottom: 1px solid #375152;
+  padding-bottom: 7px;
+}
+.civinfo .shareline,
+.civinfo details .kv {
+  margin-top: 10px;
+}
+.civinfo summary {
+  cursor: pointer;
+  padding: 0.4em 0;
+  line-height: 1.5;
+  color: #f1c67e;
+}
+.civinfo summary small {
+  float: right;
+  font-size: 0.86em;
+  color: #a9c4bf;
+}
+.civinfo .bar {
+  margin-top: 5px;
+}
+.civinfo .poptrace {
+  border-block: 1px solid #375152;
+  padding: 10px 0;
+}
+.civinfo .poptrace input {
+  width: 100%;
+  accent-color: #f1c67e;
+}
+.civinfo .poptrace svg {
+  display: block;
+  width: 100%;
+}
+.civinfo .poptrace .kv {
+  font-size: 0.86em;
+  flex-wrap: wrap;
+}
+.civinfo .kv {
+  min-width: 0;
+  column-gap: 6px;
+}
+.civinfo .kv > span:last-child {
+  text-align: right;
+}
+.civinfo .link {
+  max-width: 100%;
+  white-space: normal;
+}
+.civinfo p {
+  margin: 4px 0;
+}

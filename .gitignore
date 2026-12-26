@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env*
+*.civsim
+*.log
+reports/
+docs/
+templates/
+AGENTS.md
+START_HERE.md
+*.local
+.vite/
+test-results/
+playwright-report/

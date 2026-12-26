@@ -1,0 +1,90 @@
+.stop-panel {
+  font-variant-numeric: tabular-nums;
+}
+.stop-panel h3,
+.stop-panel p {
+  margin: 0;
+}
+.stop-panel p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.stop-panel select,
+.stop-panel input {
+  min-width: 0;
+  max-width: 100%;
+}
+.stop-chip {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.stop-chip button {
+  padding: 7px 10px;
+  font-size: 14px;
+}
+.stop-chip button[aria-pressed='true'] {
+  background: #294c4d;
+  border-color: #c6aa72;
+  color: #f1c67e;
+}
+.stop-compose {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 13px 0;
+  border-block: 1px solid #375152;
+}
+.stop-compose label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: #b3cec5;
+  font-size: 14px;
+}
+.stop-compose label:first-child {
+  grid-column: 1/-1;
+}
+.stop-compose select,
+.stop-compose input {
+  width: 100%;
+  height: 40px;
+}
+.stop-add {
+  align-self: end;
+  min-height: 40px;
+}
+.stop-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stop-rows .stop-line {
+  padding: 7px 0;
+  border-bottom: 1px solid #375152;
+  flex-wrap: nowrap;
+}
+.stop-rows .stop-line small {
+  display: block;
+  margin-top: 2px;
+}
+.stop-rows p {
+  padding: 7px 0;
+}
+.stop-rows .stop-line > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stop-rows .icon {
+  flex-shrink: 0;
+}
+@media (max-width: 510px) {
+  .stop-compose {
+    grid-template-columns: 1fr;
+  }
+  .stop-chip button {
+    flex-grow: 1;
+  }
+}

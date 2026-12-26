@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "units": 1000000,
+  "files": {
+    "commands.ts": "457fcd1e5cfe943cccb9cef4aca10bb1cb3ad2cf92c912259ded9360fb634bb4",
+    "config.ts": "ddc9f437bbe1921a439b298a3da36836207606505f6498b6f00de2adceb413a3",
+    "core.ts": "025e253a72c5b4d91e203fb15435caa3672e1042dd47511a9315cd79d9b12e8d",
+    "eco/base.ts": "4427051badd5a0cf6b46540dad227dcb7a1d175e01700a193ec3e46066555a7d",
+    "eco/fiscal.ts": "1854d0293ed4b4f76361040d6d68cb73cdbf6a988b68ff2033e84d636e90f010",
+    "eco/market.ts": "af9b56ddc836165c36b20e1ac1bc710333980328030136c554b06c81d096efc7",
+    "eco/math.ts": "0f779371fec268bc35bd255b57b1abd93620db7c4dff43852c53b1a57fd5a1d5",
+    "eco/population.ts": "86dd10c7bef07a19c6dba72255b491d6cee451ee8ddd82ec10b162a952f59cfa",
+    "eco/production.ts": "059b867906a51926a281a8a657f62a85055eed5c1e0d1b3e8e2afb7a094dd4aa",
+    "economy.ts": "52ba7cb9b5e5ad55728cd1729dfe827c30fce53b86a89b61a01be100c6d2d4d8",
+    "experiment.ts": "14cdf520237fd44dcacaef74365537335e7b7f717e9e94bd96e036c189ef301f",
+    "experimentData.ts": "d786fef6c4bd3daa6dd01741d16ec742bbd0a9374129469c2f58e03a24969d26",
+    "geo.ts": "aa378535fe567aa88e501cc257bc8a256054da4d0f0a8a71945498be6d427540",
+    "geo/grid.ts": "69cd4a847218dba85215b56d375d805a13912c2cd2f445abc3a90ea94cfdf7ac",
+    "geo/water.ts": "c92d80320e8a344058f52ac22c59c1a1c4c05f54019eedd344471e0c38017f16",
+    "metrics.ts": "637f5a42d1447f7eb79824cd9d3895c8a5f7506ab5e5790744880df2723854a2",
+    "social/common.ts": "0441e96c8287e986720b751d275d2f6a30fdf32e77309a736b30a8212ae5be32",
+    "social/diplomacy.ts": "c7fe688d940c94e413c06b9dadc2d5defbc99ec942ec9f5739b19bcf06c348bb",
+    "social/people.ts": "f4d4fc7857f64c2cd5d6437d6b87315c9cb4ecc11e7b9aebf05a4bb5cca8d1d6",
+    "social/politics.ts": "0f03e539f39c43cf4823c6f29a3655acb40071bde4004c94999abdf6488ba193",
+    "social/research.ts": "9f07b07179ebcc5046b4fe9a889f29a286d08554a6a0ca00fdb74306cad438ce",
+    "social/war.ts": "c6eb94ecd2a9961f5196aa4c94412e433890e33573bd2dc5b9728bc086b582e8",
+    "society.ts": "15f5004e0b6123c0a07c04edd93e237169e6060306467e215bcf401ae3a35ef0",
+    "state.ts": "f6059fc857e180a6b47e08a48458661758f35557c54292fc7cfaa6cfb1acea22"
+  }
+}

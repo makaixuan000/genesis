@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sizes": {"small":[256,128],"standard":[512,256],"large":[1024,512]},
+  "limits": {
+    "seed":[0,4294967295,1], "landmasses":[1,12,1], "ocean":[0.3,0.85,0.01],
+    "meanTemp":[-10,35,0.5], "resourceScale":[0.1,4,0.1], "researchRate":[0,10,0.1],
+    "aggression":[0,1,0.01], "disasters":[0,5,0.1], "fertilityScale":[0,3,0.05],
+    "lifespan":[30,150,1], "diffusion":[0,10,0.1], "renewal":[0,5,0.1],
+    "initialPeople":[100,10000000000,1], "founders":[1,300,1]
+  },
+  "base":{
+    "seed":20261226,"size":"standard","landmasses":6,"ocean":0.70,"meanTemp":15,
+    "resourceScale":1,"researchRate":1,"aggression":0.50,"disasters":1,
+    "fertilityScale":1,"lifespan":90,"diffusion":1,"renewal":1,
+    "initialPeople":5000,"founders":50,"warAllowed":true
+  },
+  "presets":[
+    {"id":"dawn","name":"万年长河","startYear":-10000,"terrain":"generated","stage":0,
+     "start":"band","settlementsPerFounder":1,"overrides":{}},
+    {"id":"river","name":"河湾初火","startYear":-3200,"terrain":"river","stage":0,
+     "start":"band","settlementsPerFounder":1,
+     "overrides":{"size":"small","landmasses":1,"ocean":0.4,"seed":713,"initialPeople":4800,"founders":6,"researchRate":10,"aggression":0.15,"disasters":0}},
+    {"id":"strait","name":"海峡两岸","startYear":1732,"terrain":"strait","stage":4,
+     "start":"state","settlementsPerFounder":3,
+     "overrides":{"size":"small","landmasses":2,"ocean":0.56,"seed":4125,"initialPeople":240000,"founders":4,"disasters":0,"aggression":0.25}},
+    {"id":"machine","name":"机器之春","startYear":2040,"terrain":"generated","stage":7,
+     "start":"state","settlementsPerFounder":4,
+     "overrides":{"size":"standard","landmasses":3,"ocean":0.63,"seed":9901,"initialPeople":6000000,"founders":8,"researchRate":2,"aggression":0.1}}
+  ],
+  "layers":["terrain","political","population","economy","military","trade","technology","culture","faith","happiness","climate","diplomacy","food"],
+  "daysPerSecond":[0,1,10,30,360,3600,"max"],
+  "checkpointYears":10, "autoSlots":10, "autosaveSeconds":30
+}

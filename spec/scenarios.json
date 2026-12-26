@@ -1,0 +1,31 @@
+[
+  {
+    "id":"river-branch", "preset":"river","until":1800,
+    "events":[{"day":360,"seq":0,"changes":[{"op":"weather","regionIds":"$headwaters","rainFactor":0.25,"days":720}]}],
+    "assert":["headwatersRainDrops","rainOverrideExpiresOn1081","baselineUnchanged","sameAfterRoundtrip"]
+  },
+  {
+    "id":"strait-lock", "preset":"strait","until":420,
+    "events":[{"day":30,"seq":0,"changes":[{"op":"port","settlement":1,"open":false,"days":360}]}],
+    "assert":["positiveShipmentFirstMonth","noSeaThroughPortAt60To390","reopenOn391","noNegativeStocks","showReason"]
+  },
+  {
+    "id":"same-day", "preset":"dawn","until":361,
+    "events":[
+      {"day":30,"seq":0,"changes":[{"op":"world","set":{"warAllowed":false}}]},
+      {"day":30,"seq":1,"changes":[{"op":"world","set":{"researchRate":0,"diffusion":0}}]},
+      {"day":30,"seq":2,"changes":[{"op":"finance","polity":1,"deltaMills":-9999999999}],"expectError":"INSUFFICIENT_FUNDS"}
+    ],
+    "assert":["noSeqForRejected","noNewWars","noNewTech","fork30_1ExcludesSecond","noChangeFromPreview"]
+  },
+  {
+    "id":"machine-pair","preset":"machine","until":3600,
+    "events":[{"day":0,"seq":0,"changes":[{"op":"policy","polity":1,"set":{"welfareShare":0.28,"ubiShare":1,"ownership":"shared"},"days":3600}]}],
+    "assert":["welfareNotDoubleSpent","robotUseRequiresPower","noCashCreated","sameWorkerAndCore"]
+  },
+  {
+    "id":"rule-once","preset":"river","until":720,
+    "events":[{"day":29,"seq":0,"changes":[{"op":"rule.add","rule":{"when":{"kind":"every","days":30,"anchor":0},"do":[{"op":"finance","polity":1,"deltaMills":1000}],"limit":1,"cooldown":30}}]}],
+    "assert":["exactlyOneInjectionOn30","noReplayDoubleRun","seqZeroOn31","counterSurvivesSave"]
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "name": "genesis-chronicle",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "tsc --noEmit && node tools/verify.mjs && tsx tools/check.ts",
+    "test:ci": "vitest run --testTimeout=180000",
+    "test:long": "tsx tools/long.ts",
+    "test:pages": "node tools/browser.mjs",
+    "test:live": "node tools/browser.mjs live"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zustand": "^5.0.8",
+    "pixi.js": "^8.14.0",
+    "echarts": "^6.0.0",
+    "lucide-react": "^0.562.0",
+    "fflate": "^0.8.2",
+    "@noble/hashes": "^2.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "vitest": "^4.0.16",
+    "tsx": "^4.21.0",
+    "playwright": "^1.57.0",
+    "fake-indexeddb": "^6.2.5",
+    "prettier": "^3.7.4"
+  }
+}
